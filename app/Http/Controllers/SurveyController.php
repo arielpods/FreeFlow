@@ -89,9 +89,12 @@ class SurveyController extends Controller
 
     public function index($surveyId)
     {
+        // Récupère l'id du Survey
         $survey = \App\Models\Survey::findOrFail($surveyId);
+        // Récupère toutes les questions en lien avec cette enquête.
         $questions = $survey->questions()->get();
 
+        // Retourne la vue avec les variables
         return view('pages.surveys.index', compact('survey', 'questions'));
     }
     public function destroy_question($questionId)
